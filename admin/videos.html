@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Films &amp; Video Manager — Unstill Moments Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body class="admin-body">
+    <div class="admin-shell">
+      <aside id="admin-sidebar"></aside>
+
+      <div class="admin-main">
+        <header id="admin-topbar"></header>
+
+        <main class="admin-content">
+          <div id="admin-mode-notice"></div>
+
+          <section class="admin-panel">
+            <div class="admin-panel__head">
+              <h2 class="admin-panel__title">Upload Film</h2>
+            </div>
+
+            <form id="video-upload-form" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="video-file-input">Video File (MP4, WebM, MOV · max 50 MB Free limit)</label>
+                  <input
+                    id="video-file-input"
+                    type="file"
+                    accept="video/mp4,video/webm,video/quicktime"
+                    class="form-input"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="video-external-url">Or External Video URL (large 4K / CDN MP4)</label>
+                  <input
+                    id="video-external-url"
+                    type="url"
+                    class="form-input"
+                    placeholder="https://cdn.example.com/film.mp4"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="video-thumb-input">Cover Still / Thumbnail (auto-optimized to WebP)</label>
+                  <input
+                    id="video-thumb-input"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                    class="form-input"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="video-title">Film Title *</label>
+                  <input id="video-title" type="text" class="form-input" placeholder="Midnight in Florence" required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="video-category">Category</label>
+                  <select id="video-category" class="form-select"></select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="video-caption">Runtime / Subtitle</label>
+                  <input id="video-caption" type="text" class="form-input" placeholder="03:15 · Wedding Super-16" />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="video-order">Display Order</label>
+                  <input id="video-order" type="number" class="form-input" value="0" min="0" />
+                </div>
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="video-description">Film Notes &amp; Description</label>
+                  <textarea
+                    id="video-description"
+                    class="form-textarea"
+                    style="min-height: 84px;"
+                    placeholder="Production notes, camera lenses, or story..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="admin-toolbar">
+                <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px;">
+                  <input id="video-featured" type="checkbox" />
+                  Feature on Homepage &amp; Spotlight
+                </label>
+                <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px;">
+                  <input id="video-published" type="checkbox" checked />
+                  Publish Immediately
+                </label>
+              </div>
+
+              <div id="video-progress-wrap" class="progress-track" hidden>
+                <div id="video-progress-bar" class="progress-fill"></div>
+              </div>
+
+              <div>
+                <button id="video-submit-btn" type="submit" class="btn btn--primary">
+                  Upload Film
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="admin-panel">
+            <div class="admin-panel__head">
+              <h2 class="admin-panel__title">All Films</h2>
+            </div>
+
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Thumbnail</th>
+                    <th>Title &amp; Notes</th>
+                    <th>Category</th>
+                    <th class="col-num">Order</th>
+                    <th>Featured</th>
+                    <th>Visibility</th>
+                    <th class="col-num">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-videos-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Edit Film Modal -->
+    <div id="video-edit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Edit Film">
+      <div class="login-card" style="max-width: 580px; max-height: 90vh; overflow-y: auto;">
+        <div class="admin-panel__head">
+          <h2 class="admin-panel__title">Edit &amp; Replace Film</h2>
+          <button id="edit-video-close" type="button" class="btn btn--ghost btn--xs" aria-label="Close modal">✕</button>
+        </div>
+
+        <form id="video-edit-form" style="display: flex; flex-direction: column; gap: 14px;">
+          <input id="edit-video-id" type="hidden" />
+
+          <div style="display: flex; align-items: center; gap: 16px; padding: 12px; background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);">
+            <img
+              id="edit-video-thumb-preview"
+              src=""
+              alt="Current film still preview"
+              style="width: 96px; height: 54px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); flex-shrink: 0; background: var(--bg-elevated);"
+              referrerpolicy="no-referrer"
+            />
+            <div style="min-width: 0;">
+              <div class="form-label">Current Film Asset</div>
+              <div id="edit-video-current-source" class="meta-line" style="word-break: break-all;"></div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="edit-video-file">Change / Replace Video (max 50 MB)</label>
+              <input
+                id="edit-video-file"
+                type="file"
+                accept="video/mp4,video/webm,video/quicktime"
+                class="form-input"
+                style="padding: 8px 10px; min-height: 40px;"
+              />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="edit-video-thumb-file">Change Cover Still (optional)</label>
+              <input
+                id="edit-video-thumb-file"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/avif"
+                class="form-input"
+                style="padding: 8px 10px; min-height: 40px;"
+              />
+            </div>
+            <div class="form-field form-field--full">
+              <label class="form-label" for="edit-video-external-url">Or Replace with External Video URL</label>
+              <input
+                id="edit-video-external-url"
+                type="url"
+                class="form-input"
+                placeholder="https://cdn.example.com/film.mp4"
+              />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="edit-video-title">Title</label>
+            <input id="edit-video-title" type="text" class="form-input" required />
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="edit-video-category">Category</label>
+              <select id="edit-video-category" class="form-select"></select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="edit-video-order">Display Order</label>
+              <input id="edit-video-order" type="number" class="form-input" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="edit-video-caption">Subtitle / Runtime</label>
+            <input id="edit-video-caption" type="text" class="form-input" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="edit-video-description">Description</label>
+            <textarea id="edit-video-description" class="form-textarea" style="min-height: 90px;"></textarea>
+          </div>
+          <div class="admin-toolbar">
+            <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px;">
+              <input id="edit-video-featured" type="checkbox" />
+              Featured
+            </label>
+            <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px;">
+              <input id="edit-video-published" type="checkbox" />
+              Published
+            </label>
+          </div>
+
+          <div id="edit-video-progress-wrap" class="progress-track" hidden>
+            <div id="edit-video-progress-bar" class="progress-fill"></div>
+          </div>
+
+          <div>
+            <button id="edit-video-submit-btn" type="submit" class="btn btn--primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/js/admin/videos.js"></script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Overview — Unstill Moments Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body class="admin-body">
+    <div class="admin-shell">
+      <aside id="admin-sidebar"></aside>
+
+      <div class="admin-main">
+        <header id="admin-topbar"></header>
+
+        <main class="admin-content">
+          <div id="admin-mode-notice"></div>
+
+          <section class="kpi-grid" aria-label="Studio Metrics">
+            <div class="kpi-card">
+              <span class="kpi-card__label">Total Photographs</span>
+              <span id="kpi-photos" class="kpi-card__value">0</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-card__label">Total Videos</span>
+              <span id="kpi-videos" class="kpi-card__value">0</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-card__label">Published Projects</span>
+              <span id="kpi-published" class="kpi-card__value">0</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-card__label">Draft Projects</span>
+              <span id="kpi-drafts" class="kpi-card__value">0</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-card__label">New Client Inquiries</span>
+              <span id="kpi-inquiries" class="kpi-card__value">0</span>
+            </div>
+          </section>
+
+          <div class="admin-two-col">
+            <section class="admin-panel">
+              <div class="admin-panel__head">
+                <h2 class="admin-panel__title">Recent Uploads</h2>
+                <a href="/admin/gallery.html" class="btn btn--ghost btn--xs">Manage Gallery</a>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Preview</th>
+                      <th>Project</th>
+                      <th>Visibility</th>
+                      <th class="col-num">Added</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-uploads-body"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="admin-panel">
+              <div class="admin-panel__head">
+                <h2 class="admin-panel__title">Recent Client Inquiries</h2>
+                <a href="/admin/inquiries.html" class="btn btn--ghost btn--xs">View All</a>
+              </div>
+              <div class="table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Client</th>
+                      <th>Event Date</th>
+                      <th>Status</th>
+                      <th class="col-num">Location</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-inquiries-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/js/admin/dashboard.js"></script>
+  </body>
+</html>

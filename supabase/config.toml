@@ -1,0 +1,4 @@
+project_id = "xhempbmtbdoigvccptfh"
+
+[functions.submit-inquiry]
+verify_jwt = false

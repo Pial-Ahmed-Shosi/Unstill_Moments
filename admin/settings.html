@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Website Settings — Unstill Moments Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body class="admin-body">
+    <div class="admin-shell">
+      <aside id="admin-sidebar"></aside>
+
+      <div class="admin-main">
+        <header id="admin-topbar"></header>
+
+        <main class="admin-content">
+          <div id="admin-mode-notice"></div>
+
+          <div class="admin-two-col">
+            <!-- Photographer Profile & Copy -->
+            <section class="admin-panel">
+              <div class="admin-panel__head">
+                <h2 class="admin-panel__title">Editorial Copy &amp; Identity</h2>
+              </div>
+
+              <form id="site-settings-form" style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="form-field">
+                  <label class="form-label" for="set-photographer-name">Photographer Name</label>
+                  <input id="set-photographer-name" type="text" class="form-input" required />
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="set-hero-title">Homepage Hero Heading</label>
+                  <input id="set-hero-title" type="text" class="form-input" required />
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="set-hero-subtitle">Homepage Subtitle</label>
+                  <textarea id="set-hero-subtitle" class="form-textarea" style="min-height: 82px;" required></textarea>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="set-about-text">About Biography (separate paragraphs with blank line)</label>
+                  <textarea id="set-about-text" class="form-textarea" style="min-height: 150px;" required></textarea>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="set-contact-email">Contact Email</label>
+                    <input id="set-contact-email" type="email" class="form-input" />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="set-contact-phone">Contact Phone</label>
+                    <input id="set-contact-phone" type="text" class="form-input" />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="set-hero-image">Hero Image URL (or upload replacement)</label>
+                  <input id="set-hero-image" type="text" class="form-input" />
+                  <input id="set-hero-file" type="file" accept="image/*" class="form-input" />
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="set-profile-image">Profile Portrait URL (or upload replacement)</label>
+                  <input id="set-profile-image" type="text" class="form-input" />
+                  <input id="set-profile-file" type="file" accept="image/*" class="form-input" />
+                </div>
+
+                <div>
+                  <button id="settings-save-btn" type="submit" class="btn btn--primary">
+                    Save Website Settings
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- Social Links & Demo Controls -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+              <section class="admin-panel">
+                <div class="admin-panel__head">
+                  <h2 class="admin-panel__title">Social Media Links</h2>
+                </div>
+
+                <form id="social-add-form" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label class="form-label" for="social-platform">Platform</label>
+                      <input id="social-platform" type="text" class="form-input" placeholder="Instagram" required />
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="social-order">Order</label>
+                      <input id="social-order" type="number" class="form-input" value="1" />
+                    </div>
+                    <div class="form-field form-field--full">
+                      <label class="form-label" for="social-url">Profile URL</label>
+                      <input id="social-url" type="url" class="form-input" placeholder="https://instagram.com/..." required />
+                    </div>
+                  </div>
+                  <div>
+                    <button type="submit" class="btn btn--outline">Add Social Link</button>
+                  </div>
+                </form>
+
+                <div id="admin-social-list"></div>
+              </section>
+
+              <section class="admin-panel" aria-labelledby="access-control-heading">
+                <div class="admin-panel__head">
+                  <h2 id="access-control-heading" class="admin-panel__title">Studio Access Control (Permission Mode)</h2>
+                </div>
+                <p class="body-copy" style="margin-bottom: 14px;">
+                  Grant website control to selective emails or revoke access at any time. Users must also
+                  have a login account in Supabase Authentication &rarr; Users.
+                </p>
+
+                <form id="access-add-form" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+                  <div class="form-grid">
+                    <div class="form-field">
+                      <label class="form-label" for="access-email">Authorized Email</label>
+                      <input
+                        id="access-email"
+                        type="email"
+                        class="form-input"
+                        placeholder="collaborator@example.com"
+                        required
+                      />
+                    </div>
+                    <div class="form-field">
+                      <label class="form-label" for="access-role">Permission Level</label>
+                      <select id="access-role" class="form-select">
+                        <option value="editor">Editor (Content &amp; Inquiries)</option>
+                        <option value="admin">Admin (Full Control + Access)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <button id="access-grant-btn" type="submit" class="btn btn--outline">
+                      Grant Access
+                    </button>
+                  </div>
+                </form>
+
+                <div id="admin-access-list"></div>
+              </section>
+
+              <section id="demo-reset-wrap" class="admin-panel" hidden>
+                <div class="admin-panel__head">
+                  <h2 class="admin-panel__title">Demo Preview Storage</h2>
+                </div>
+                <p class="body-copy" style="margin-bottom: 16px;">
+                  Restore the curated starter photographs, films, inquiries, and editorial settings in
+                  local preview storage.
+                </p>
+                <button id="demo-reset-btn" type="button" class="btn btn--danger">
+                  Reset Demo Data
+                </button>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/js/admin/settings.js"></script>
+  </body>
+</html>

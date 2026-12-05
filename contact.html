@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact &amp; Hire Me — Unstill Moments</title>
+    <meta
+      name="description"
+      content="Submit a photography or videography booking inquiry to Unstill Moments."
+    />
+    <meta property="og:title" content="Contact &amp; Hire Me — Unstill Moments" />
+    <meta
+      property="og:description"
+      content="Commission Unstill Moments for weddings, portraits, fashion editorials, events, and films."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Unstill Moments" />
+    <meta property="og:image" content="/og-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Contact &amp; Hire Me — Unstill Moments" />
+    <meta
+      name="twitter:description"
+      content="Commission Unstill Moments for weddings, portraits, fashion editorials, events, drone captures, and films."
+    />
+    <meta name="twitter:image" content="/og-cover.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..600;1,400..500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+  </head>
+  <body>
+    <div id="page-curtain" class="page-curtain" aria-hidden="true">
+      <span class="page-curtain__wordmark">Unstill Moments</span>
+    </div>
+
+    <header id="site-header"></header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <div class="contact-layout">
+            <div data-reveal="true">
+              <p class="eyebrow">Commissions &amp; Bookings</p>
+              <h1 class="display-hero">Hire Me</h1>
+              <p class="lead-copy" style="margin-top: 20px;">
+                Tell us about your celebration, editorial campaign, or documentary film. Every
+                inquiry is reviewed personally, with a reply within 48 hours.
+              </p>
+
+              <div
+                style="margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 12px;"
+              >
+                <div class="meta-line">Direct Studio Email</div>
+                <a id="studio-contact-email" href="mailto:unstillmoments@gmail.com" class="display-card">
+                  unstillmoments@gmail.com
+                </a>
+                <div id="studio-contact-phone" class="meta-line">+880 19945 - 01948</div>
+                <div id="contact-social-links" class="footer-links" style="margin-top: 12px;"></div>
+              </div>
+            </div>
+
+            <div class="form-panel" data-reveal="true">
+              <div id="inquiry-feedback" aria-live="polite"></div>
+
+              <form id="inquiry-form" novalidate>
+                <!-- Honeypot spam protection -->
+                <div class="sr-only" aria-hidden="true">
+                  <label for="website_url">Leave empty</label>
+                  <input id="website_url" name="website_url" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label class="form-label" for="client_name">Full Name *</label>
+                    <input
+                      id="client_name"
+                      name="client_name"
+                      type="text"
+                      class="form-input"
+                      placeholder="Clara Beaumont"
+                      required
+                    />
+                    <span class="form-error" data-error-for="client_name"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="form-label" for="email">Email Address *</label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      class="form-input"
+                      placeholder="clara@example.com"
+                      required
+                    />
+                    <span class="form-error" data-error-for="email"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="form-label" for="phone">Phone Number</label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      class="form-input"
+                      placeholder="+1 (555) 234-5678"
+                    />
+                    <span class="form-error" data-error-for="phone"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="form-label" for="service_type">Service Type *</label>
+                    <select id="service_type" name="service_type" class="form-select" required>
+                      <option value="">Select a service...</option>
+                    </select>
+                    <span class="form-error" data-error-for="service_type"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="form-label" for="event_date">Event / Shoot Date</label>
+                    <input id="event_date" name="event_date" type="date" class="form-input" />
+                    <span class="form-error" data-error-for="event_date"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="form-label" for="location">Location</label>
+                    <input
+                      id="location"
+                      name="location"
+                      type="text"
+                      class="form-input"
+                      placeholder="Lake Como, Italy / New York"
+                    />
+                    <span class="form-error" data-error-for="location"></span>
+                  </div>
+
+                  <div class="form-field form-field--full">
+                    <label class="form-label" for="message">Project Details &amp; Story *</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      class="form-textarea"
+                      placeholder="Share your venue, creative direction, timeline, and any budget notes—we will discuss investment options in our reply or call..."
+                      required
+                    ></textarea>
+                    <span class="form-error" data-error-for="message"></span>
+                  </div>
+                </div>
+
+                <div id="turnstile-container" style="margin-top: 16px;" hidden></div>
+
+                <div style="margin-top: 20px;">
+                  <button id="inquiry-submit-btn" type="submit" class="btn btn--primary">
+                    Send Inquiry
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/public/contact.js"></script>
+  </body>
+</html>

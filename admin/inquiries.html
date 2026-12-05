@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Client Inquiries — Unstill Moments Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body class="admin-body">
+    <div class="admin-shell">
+      <aside id="admin-sidebar"></aside>
+
+      <div class="admin-main">
+        <header id="admin-topbar"></header>
+
+        <main class="admin-content">
+          <div id="admin-mode-notice"></div>
+
+          <section class="admin-panel">
+            <div class="admin-panel__head">
+              <h2 class="admin-panel__title">Client Booking Inquiries</h2>
+              <div class="admin-toolbar">
+                <input
+                  id="inquiry-search"
+                  type="search"
+                  class="form-input"
+                  style="min-height: 40px; min-width: 220px;"
+                  placeholder="Search client or location..."
+                />
+                <select
+                  id="inquiry-status-filter"
+                  class="form-select"
+                  style="min-height: 40px; min-width: 170px;"
+                  aria-label="Filter inquiries by status"
+                >
+                  <option value="all">All Statuses</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Service</th>
+                    <th>Event Date</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th class="col-num">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-inquiries-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Inquiry Details Modal -->
+    <div id="inquiry-detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Inquiry Details">
+      <div class="login-card" style="max-width: 560px;">
+        <div class="admin-panel__head">
+          <h2 class="admin-panel__title">Inquiry Details</h2>
+          <button id="inquiry-detail-close" type="button" class="btn btn--ghost btn--xs">✕</button>
+        </div>
+        <div id="inquiry-detail-content"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/admin/inquiries.js"></script>
+  </body>
+</html>

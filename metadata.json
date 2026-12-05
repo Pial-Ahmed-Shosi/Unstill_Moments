@@ -1,0 +1,6 @@
+{
+  "name": "Unstill Moments",
+  "description": "Cinematic photography and videography portfolio with a private studio admin CMS and client inquiry system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

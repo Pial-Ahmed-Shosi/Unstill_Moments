@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Studio Login — Unstill Moments</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body class="admin-body" data-page="admin-login">
+    <main class="login-page">
+      <section class="login-card" aria-labelledby="login-heading">
+        <p class="eyebrow">Private Studio</p>
+        <h1 id="login-heading" class="display-section">Unstill Moments</h1>
+        <p class="body-copy" style="margin-top: 10px;">
+          Sign in with your authorized studio account to manage galleries, films, and client
+          inquiries.
+        </p>
+
+        <div
+          id="demo-mode-panel"
+          class="admin-notice"
+          style="margin-top: 20px;"
+          hidden
+        >
+          <div>
+            <strong>Preview Demo Mode</strong>
+            <p class="body-copy" style="font-size: 12.5px; margin-top: 4px;">
+              Supabase keys are not configured yet. You can enter the studio preview directly or
+              configure <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code>.
+            </p>
+          </div>
+          <button id="demo-enter-btn" type="button" class="btn btn--primary btn--xs">
+            Enter Demo Studio
+          </button>
+        </div>
+
+        <div
+          id="login-error"
+          class="form-banner form-banner--error"
+          style="margin-top: 20px;"
+          role="alert"
+          hidden
+        ></div>
+
+        <div
+          id="login-success"
+          class="form-banner form-banner--success"
+          style="margin-top: 20px;"
+          role="status"
+          hidden
+        ></div>
+
+        <form id="admin-login-form" style="margin-top: 24px; display: flex; flex-direction: column; gap: 16px;" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="login-email">Admin Email</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              class="form-input"
+              placeholder="unstillmoments@gmail.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="login-password">Password</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              class="form-input"
+              placeholder="Enter password"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <button id="login-submit-btn" type="submit" class="btn btn--primary" style="margin-top: 6px;">
+            Sign In to Studio
+          </button>
+
+          <button
+            id="forgot-password-toggle"
+            type="button"
+            class="btn btn--ghost btn--xs"
+            style="align-self: flex-start; padding-inline: 0;"
+          >
+            Forgot password?
+          </button>
+        </form>
+
+        <!-- Request Password Reset Form -->
+        <form id="admin-reset-form" style="margin-top: 24px; display: flex; flex-direction: column; gap: 16px;" hidden novalidate>
+          <div class="form-field">
+            <label class="form-label" for="reset-email">Authorized Admin Email</label>
+            <input
+              id="reset-email"
+              name="email"
+              type="email"
+              class="form-input"
+              placeholder="unstillmoments@gmail.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <button id="reset-submit-btn" type="submit" class="btn btn--primary">
+            Send Password Reset Link
+          </button>
+
+          <button
+            id="back-to-login-btn"
+            type="button"
+            class="btn btn--ghost btn--xs"
+            style="align-self: flex-start; padding-inline: 0;"
+          >
+            ← Back to Sign In
+          </button>
+        </form>
+
+        <!-- Set New Password Form (Recovery Redirect) -->
+        <form id="admin-recovery-form" style="margin-top: 24px; display: flex; flex-direction: column; gap: 16px;" hidden novalidate>
+          <div class="form-field">
+            <label class="form-label" for="recovery-password">New Password (min 8 characters)</label>
+            <input
+              id="recovery-password"
+              name="password"
+              type="password"
+              class="form-input"
+              placeholder="Enter new password"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="recovery-password-confirm">Confirm New Password</label>
+            <input
+              id="recovery-password-confirm"
+              name="confirm"
+              type="password"
+              class="form-input"
+              placeholder="Repeat new password"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+
+          <button id="recovery-submit-btn" type="submit" class="btn btn--primary">
+            Update Studio Password
+          </button>
+        </form>
+
+        <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+          <a href="/index.html" class="meta-line">← Return to Public Portfolio</a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/admin/auth.js"></script>
+  </body>
+</html>
