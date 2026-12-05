@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Unstill Moments
 
 **Every Frame Holds a Story.**
@@ -53,3 +54,7 @@ npx supabase functions deploy submit-inquiry --no-verify-jwt
 
 - **Photographs**: Automatically resized and compressed to WebP in-browser before upload, alongside an optimized `720px` WebP thumbnail for fast masonry grid rendering.
 - **Videos & Films**: Direct uploads to `portfolio-videos` support MP4, WebM, and MOV up to **50 MB** (the Supabase Free tier file upload cap). For larger 4K films, paste an external `https://` MP4/WebM URL in the **Films & Video** manager.
+=======
+# Unstill_Moments
+A cinematic photography and videography portfolio with an integrated admin studio.
+>>>>>>> origin/main
