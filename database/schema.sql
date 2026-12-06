@@ -403,7 +403,7 @@ VALUES (
   'Md Masukur Rahman Akash',
   'Every Frame Holds a Story.',
   'Cinematic photography and documentary filmmaking shaped by natural light, unhurried silence, and human presence.',
-  'Unstill Moments documents weddings, expressive portraits, aerial drone studies, and cinematic short films shaped by natural light and authentic human presence.',
+  'For over a decade, Unstill Moments has documented intimate weddings, architectural fashion editorials, and quiet documentary films across Bangladesh, from the heart of Dhaka to destinations beyond the capital. Working primarily with natural window light and cinema-grade prime lenses, each commission is approached as a timeless visual monograph rather than a fleeting trend.',
   'unstillmoments@gmail.com',
   '+880 19945 - 01948'
 )

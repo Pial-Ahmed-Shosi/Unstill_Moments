@@ -277,7 +277,7 @@ function createInitialDemoSeed() {
       hero_subtitle:
         'Cinematic photography and documentary filmmaking shaped by natural light, unhurried silence, and authentic human presence.',
       about_text:
-        'Unstill Moments documents weddings, expressive portraits, aerial drone studies, and quiet documentary films shaped by natural light and authentic presence.\n\nWorking primarily with natural illumination and cinema-grade lenses, every commission is approached as a timeless visual monograph honoring stillness, gesture, and atmosphere.',
+        'For over a decade, Unstill Moments has documented intimate weddings, architectural fashion editorials, and quiet documentary films across Bangladesh, from the heart of Dhaka to destinations beyond the capital. Working primarily with natural window light and cinema-grade prime lenses, each commission is approached as a timeless visual monograph rather than a fleeting trend.',
       profile_image: '/src/assets/images/photographer_profile_1796139333577.jpg',
       hero_image: '/src/assets/images/hero_cinema_couple_1796139334143.jpg',
       contact_email: 'unstillmoments@gmail.com',
