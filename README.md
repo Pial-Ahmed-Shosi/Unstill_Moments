@@ -1,62 +1,78 @@
-# Unstill Moments
+<div align="center">
 
-### Every Frame Holds a Story.
+# 🎞️ Unstill Moments
 
-**A Cinematic Photography & Videography Portfolio**
+### *Every Frame Holds a Story.*
 
-Unstill Moments is a cinematic photography and videography portfolio designed to showcase visual stories through an elegant, immersive digital experience. It combines a modern public-facing portfolio with a private Studio Admin CMS, allowing the studio to manage photographs, films, inquiries, categories, and website settings from one place.
+**A cinematic photography & videography portfolio with a built-in studio CMS.**
+
+[**🌐 View Live Site**](https://unstill-moments.netlify.app/) · [**📂 GitHub Repository**](https://github.com/Pial-Ahmed-Shosi/Unstill_Moments)
+
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-88CE02?style=flat&logo=greensock&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat&logo=supabase&logoColor=white)
+![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=flat&logo=netlify&logoColor=white)
+
+</div>
 
 ---
 
-## ✨ Overview
+## 📖 About
 
 Every photograph captures a moment. Every film tells a story.
 
-Unstill Moments brings those stories together through a carefully crafted digital experience featuring cinematic visuals, smooth animations, responsive layouts, and an integrated content management system.
-
-## 🎬 Key Features
-
-### Public Portfolio
-- **Cinematic Homepage** — An immersive visual introduction to the studio.
-- **Photography Portfolio** — Masonry-style gallery with category filtering.
-- **Fullscreen Lightbox** — Explore photographs with keyboard navigation.
-- **Films & Videography** — Showcase video projects with an integrated playback experience.
-- **About the Studio** — Discover the photographer and creative vision.
-- **Contact & Inquiries** — A dedicated form for photography and videography bookings.
-
-### Studio Admin CMS
-- **Secure Admin Access** — Authentication with role-based studio permissions.
-- **Gallery Management** — Upload, edit, organize, and publish photographs.
-- **Video Management** — Manage films and external video links.
-- **Inquiry Management** — Review and manage client inquiries.
-- **Website Settings** — Update studio information and social links.
-- **Studio Access Control** — Manage authorized studio accounts.
-
-### Performance & Security
-- Responsive design for desktop, tablet, and mobile.
-- GSAP-powered animations and visual transitions.
-- Optimized WebP images and thumbnails.
-- Supabase Row Level Security (RLS).
-- Server-side inquiry validation and spam protection.
-- Optional Cloudflare Turnstile CAPTCHA.
-- Automated inquiry email notifications through Resend.
+**Unstill Moments** brings both together in one immersive web experience. It pairs a cinematic, fast, fully responsive public portfolio with a private **Studio Admin CMS**, so the studio can manage photographs, films, client inquiries, categories, and site settings from a single dashboard, with no code changes needed.
 
 ---
 
-## 🛠️ Technology Stack
+## ✨ Features
 
-| Category | Technologies |
+### 🖼️ Public Portfolio
+
+| Feature | Description |
 |---|---|
-| Frontend | HTML5, CSS3, JavaScript (ES6+) |
-| Build Tool | Vite |
-| Animations | GSAP |
-| Backend & Database | Supabase |
-| Authentication | Supabase Auth |
-| Media Storage | Supabase Storage |
-| Serverless Functions | Supabase Edge Functions |
-| Email Notifications | Resend |
-| CAPTCHA Protection | Cloudflare Turnstile (Optional) |
-| Deployment | Netlify |
+| **Cinematic Homepage** | An immersive, animation-driven introduction to the studio |
+| **Photography Gallery** | Masonry-style layout with smooth category filtering |
+| **Fullscreen Lightbox** | Distraction-free viewing with keyboard navigation |
+| **Films & Videography** | Integrated playback for studio video projects |
+| **About the Studio** | The photographer's story and creative vision |
+| **Booking Inquiries** | A dedicated form for photography and videography requests |
+
+### 🛠️ Studio Admin CMS
+
+- **Secure Access**: authentication with role-based studio permissions
+- **Gallery Manager**: upload, edit, organize, and publish photographs
+- **Video Manager**: manage uploaded films and external video links
+- **Inquiry Manager**: review and track client inquiries
+- **Site Settings**: update studio details and social links
+- **Access Control**: manage which accounts can enter the studio dashboard
+
+### ⚡ Performance & Security
+
+- Fully responsive on desktop, tablet, and mobile
+- GSAP-powered animations and page transitions
+- Browser-side image compression with optimized WebP and 720px thumbnails
+- Supabase **Row Level Security (RLS)** on all data
+- Server-side inquiry validation with IP rate limiting, honeypot filtering, and duplicate detection
+- Optional **Cloudflare Turnstile** CAPTCHA
+- Automatic email notifications for new inquiries via **Resend**
+
+---
+
+## 🧰 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | HTML5, CSS3, JavaScript (ES6+) |
+| **Build Tool** | Vite |
+| **Animation** | GSAP |
+| **Backend & Database** | Supabase |
+| **Authentication** | Supabase Auth |
+| **Media Storage** | Supabase Storage |
+| **Serverless** | Supabase Edge Functions |
+| **Email** | Resend |
+| **Bot Protection** | Cloudflare Turnstile (optional) |
+| **Hosting** | Netlify |
 
 ---
 
@@ -64,79 +80,69 @@ Unstill Moments brings those stories together through a carefully crafted digita
 
 ### Prerequisites
 
-- Node.js
-- npm
+- [Node.js](https://nodejs.org/) and npm
 - Git
+- A free [Supabase](https://supabase.com/) project
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Pial-Ahmed-Shosi/Unstill_Moments.git
 cd Unstill_Moments
 ```
 
-### 2. Install Dependencies
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Configure Environment Variables
+### 3. Configure environment variables
 
 Create a `.env.local` file in the project root:
 
 ```env
-VITE_SUPABASE_URL="https://xhempbmtbdoigvccptfh.supabase.co"
+VITE_SUPABASE_URL="https://your-project-ref.supabase.co"
 VITE_SUPABASE_ANON_KEY="your-supabase-publishable-key"
 
 # Optional: Cloudflare Turnstile site key
 VITE_TURNSTILE_SITE_KEY=""
 ```
 
-**Important:** Never commit `.env.local`, private API keys, or Supabase service-role credentials to GitHub.
+> ⚠️ **Never commit** `.env.local`, private API keys, or Supabase service-role credentials.
 
-### 4. Start the Development Server
+### 4. Run the development server
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal.
-
-### 5. Build for Production
+### 5. Build for production
 
 ```bash
 npm run build
-```
-
-Preview the production build locally:
-
-```bash
-npm run preview
+npm run preview   # preview the production build locally
 ```
 
 ---
 
-## 🗄️ Supabase Configuration
+## 🗄️ Supabase Setup
 
-Unstill Moments uses Supabase for database management, authentication, and media storage.
+### Database
 
-### Database Setup
+1. Open your Supabase project and go to **SQL Editor**.
+2. Run `database/schema.sql`.
 
-1. Open your Supabase project.
-2. Navigate to **SQL Editor**.
-3. Execute `database/schema.sql`.
+This creates the following tables, along with RLS policies and storage buckets:
 
-The schema provisions:
-
-- `admin_access` — Studio access and permissions.
-- `categories` — Portfolio categories.
-- `portfolio_items` — Photography and video records.
-- `inquiries` — Client booking inquiries.
-- `social_links` — Studio social media links.
-- `site_settings` — Website and studio configuration.
-
-It also configures Row Level Security policies and the storage buckets used by the application.
+| Table | Purpose |
+|---|---|
+| `admin_access` | Studio access and permissions |
+| `categories` | Portfolio categories |
+| `portfolio_items` | Photography and video records |
+| `inquiries` | Client booking inquiries |
+| `social_links` | Studio social media links |
+| `site_settings` | Website and studio configuration |
 
 ### Storage Buckets
 
@@ -145,104 +151,62 @@ It also configures Row Level Security policies and the storage buckets used by t
 | `portfolio-images` | Photography and gallery images | 15 MB |
 | `portfolio-videos` | Films and video projects | 50 MB |
 
-The configured policies provide public access to published media and restrict media management to authorized administrators.
+Published media is publicly readable, while uploads and edits are restricted to authorized studio admins.
 
 ### Admin Accounts
 
-Ensure the authorized accounts exist under:
-
-**Supabase Dashboard → Authentication → Users**
-
-The project schema includes initial authorization for:
-
-- `unstillmoments@gmail.com`
-- `23201162@uap-bd.edu`
-
-Additional access can be managed through:
-
-**Studio Admin → Site Settings → Studio Access Control**
+1. Create your admin users in **Supabase Dashboard → Authentication → Users**.
+2. Authorize them in `admin_access` (or later through **Studio Admin → Site Settings → Studio Access Control**).
 
 ---
 
-## 📩 Inquiry Email & Spam Protection
+## 📩 Inquiry Form & Spam Protection
 
-The Supabase Edge Function:
+The `submit-inquiry` Edge Function (`supabase/functions/submit-inquiry/index.ts`) powers the public contact form with:
 
-`supabase/functions/submit-inquiry/index.ts`
+- ✅ Server-side validation
+- ✅ IP-based rate limiting
+- ✅ Honeypot spam filtering
+- ✅ Duplicate inquiry detection
+- ✅ Optional Cloudflare Turnstile verification
+- ✅ Database storage and Resend email notifications
 
-handles the public contact form and provides:
-
-- Server-side form validation.
-- IP-based rate limiting.
-- Honeypot spam filtering.
-- Duplicate inquiry checks.
-- Optional Cloudflare Turnstile verification.
-- Database insertion.
-- Email notifications through Resend.
-
-### Deploy the Edge Function
-
-Install and authenticate the Supabase CLI:
+### Deploy the function
 
 ```bash
 npx supabase login
-```
+npx supabase link --project-ref your-project-ref
 
-Link the project:
+npx supabase secrets set RESEND_API_KEY="your-resend-api-key"
+npx supabase secrets set INQUIRY_NOTIFY_EMAIL="your-notification-email"
 
-```bash
-npx supabase link --project-ref xhempbmtbdoigvccptfh
-```
-
-Configure the required secrets:
-
-```bash
-npx supabase secrets set RESEND_API_KEY="re_your_api_key"
-npx supabase secrets set INQUIRY_NOTIFY_EMAIL="unstillmoments@gmail.com"
-```
-
-Optional configuration:
-
-```bash
-npx supabase secrets set RESEND_FROM_EMAIL="Unstill Moments <studio@yourdomain.com>"
+# Optional
+npx supabase secrets set RESEND_FROM_EMAIL="Your Studio <studio@yourdomain.com>"
 npx supabase secrets set TURNSTILE_SECRET_KEY="your-turnstile-secret"
-```
 
-Deploy the function:
-
-```bash
 npx supabase functions deploy submit-inquiry --no-verify-jwt
 ```
 
-**Security note:** Keep Resend and Turnstile secret keys inside Supabase secrets, never in frontend environment variables.
+> 🔒 Keep Resend and Turnstile secrets in **Supabase secrets** only, never in frontend environment variables.
 
 ---
 
 ## 📸 Media Optimization
 
-### Photography
-- Images are resized and compressed in the browser before upload.
-- Optimized WebP images reduce storage and loading costs.
-- Additional 720px WebP thumbnails support faster gallery rendering.
+**Photography**
+- Images are resized and compressed in the browser before upload
+- Optimized WebP files and 720px thumbnails keep galleries fast and storage light
 
-### Films & Videography
-- Supports MP4, WebM, and MOV formats.
-- Direct Supabase uploads support files up to 50 MB under the configured limit.
-- Larger video projects can be displayed using external HTTPS video URLs through the Films & Video manager.
-
----
-
-## 🌐 Live Project
-
-**Website:** https://unstill-moments.netlify.app/
-
-**GitHub Repository:** https://github.com/Pial-Ahmed-Shosi/Unstill_Moments
+**Films & Videography**
+- Supports MP4, WebM, and MOV
+- Direct uploads up to 50 MB
+- Larger films can be embedded through external HTTPS video URLs
 
 ---
 
-## 🎞️ Project Philosophy
+## 🎞️ Philosophy
 
-> Photography is not just about capturing what we see. It is about preserving what we feel.
+> *Photography is not just about capturing what we see. It is about preserving what we feel.*
 
 **Unstill Moments — Every Frame Holds a Story.**
 
